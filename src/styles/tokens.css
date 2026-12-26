@@ -1,0 +1,71 @@
+/*
+ * SEYVO design tokens. Single source for colour, type, radius and motion.
+ * Colour rule: cold light = SEYVO is working. Warm light = a person decides.
+ */
+@theme {
+  --color-*: initial;
+  --color-bg: #050608;
+  --color-bg-2: #0b0d12;
+  --color-surface: #101218;
+  --color-elevated: #151922;
+  --color-raised: #1c212c;
+  --color-blue: #397bff;
+  --color-ice: #6de5ff;
+  --color-human: #ffb37a;
+  --color-text: #f5f7fa;
+  --color-muted: #a3abb9;
+  --color-faint: #828b9c;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-2: rgb(255 255 255 / 0.18);
+
+  --font-display: var(--ff-display), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--ff-body), "Helvetica Neue", Arial, sans-serif;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 18px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-lock: cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+:root {
+  --bg: var(--color-bg);
+  --bg-2: var(--color-bg-2);
+  --surface: var(--color-surface);
+  --elevated: var(--color-elevated);
+  --raised: var(--color-raised);
+  --blue: var(--color-blue);
+  --ice: var(--color-ice);
+  --human: var(--color-human);
+  --text: var(--color-text);
+  --muted: var(--color-muted);
+  --faint: var(--color-faint);
+  --line: var(--color-line);
+  --line-2: var(--color-line-2);
+
+  --gutter: clamp(20px, 5vw, 88px);
+  --section: clamp(92px, 12vw, 190px);
+  --header: 72px;
+
+  /* type scale */
+  --t-hero: clamp(2.3rem, 11.6vw, 4.6rem);
+  --t-xl: clamp(2.35rem, 6vw, 5.5rem);
+  --t-l: clamp(min(2.05rem, 9.2vw), 4.2vw, 3.75rem);
+  --t-m: clamp(1.4rem, 2.1vw, 1.9rem);
+  --t-lead: clamp(1.06rem, 1.35vw, 1.28rem);
+  --t-body: 1rem;
+  --t-s: 0.9rem;
+  --t-xs: 0.82rem;
+
+  /* motion */
+  --fast: 200ms;
+  --base: 480ms;
+  --scene: 1100ms;
+}
+@media (min-width: 1000px) {
+  :root {
+    --t-hero: clamp(4rem, min(7.3vw, 13.6vh), 8.6rem);
+  }
+}

@@ -1,0 +1,58 @@
+/* Shared motion vocabulary: things slide into place along one axis and lock. */
+@layer components {
+  .reveal__line { display: block; }
+  .js .reveal .reveal__line { overflow: clip; overflow-clip-margin: 0.14em; }
+  .js .reveal .reveal__line > span { display: inline-block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal .reveal__line > span { transform: translateY(1.05em); opacity: 0; }
+    .js .reveal[data-in] .reveal__line > span {
+      transform: none;
+      opacity: 1;
+      transition: transform 950ms var(--ease-out), opacity 500ms;
+      transition-delay: calc(var(--d) * 110ms);
+    }
+
+    .mark--animated rect { animation: bar-in 900ms var(--ease-lock) backwards; animation-delay: calc(var(--i) * 70ms); }
+    .mark--animated rect:nth-child(odd) { --from: translateX(-60%); }
+    .mark--animated rect:nth-child(even) { --from: translateX(60%); }
+    .mark--animated rect:nth-child(2), .mark--animated rect:nth-child(5) { --from: translateY(-60%); }
+
+    .hero__title span { animation: rise 1100ms var(--ease-out) backwards; animation-delay: calc(var(--d) * 80ms); }
+
+    .menu[open] .menu__nav a { animation: slide 600ms var(--ease-out) backwards; animation-delay: calc(60ms + var(--d) * 45ms); }
+    .menu[open] { animation: fade 250ms; }
+    .dialog[open] { animation: lock 480ms var(--ease-out); }
+    .dialog[open]::backdrop { animation: fade 300ms; }
+    .dialog[open] .mark rect { animation: bar-in 800ms var(--ease-lock) backwards; animation-delay: calc(120ms + var(--i) * 55ms); --from: translateX(-70%); }
+    .dialog[open] .mark rect:nth-child(even) { --from: translateX(70%); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* the mark opens slightly, exactly like the 3D core */
+    .header__logo:hover .mark rect:nth-child(1) { transform: translateX(2px); }
+    .header__logo:hover .mark rect:nth-child(2) { transform: translateX(-3px); }
+    .header__logo:hover .mark rect:nth-child(3) { transform: translateX(-2px); }
+    .header__logo:hover .mark rect:nth-child(4) { transform: translateX(2px); }
+    .header__logo:hover .mark rect:nth-child(5) { transform: translateX(3px); }
+    .header__logo:hover .mark rect:nth-child(6) { transform: translateX(-2px); }
+  }
+}
+
+@keyframes bar-in { from { transform: var(--from); opacity: 0; } }
+@keyframes rise { from { transform: translateY(0.32em); } }
+@keyframes slide { from { transform: translateX(-24px); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes lock { from { opacity: 0; transform: translateY(20px) scale(0.985); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes from-right { from { opacity: 0; transform: translateX(36px); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
