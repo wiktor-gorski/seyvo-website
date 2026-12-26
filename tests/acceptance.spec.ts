@@ -188,3 +188,18 @@ test("9 · every navigation entry reaches its section", async ({ browser }) => {
   }
   await page.close();
 });
+
+test("10 · credit line is the last footer element in every language", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const l of LOCALES) {
+    await page.goto(`/${l}?gl=off`);
+    const credit = page.locator("footer > :last-child");
+    await expect(credit).toHaveText("Website by Peakvio");
+    const link = credit.getByRole("link", { name: "Peakvio" });
+    await expect(link).toHaveAttribute("href", "https://peakvio.ch");
+    await expect(link).toHaveAttribute("target", "_blank");
+    await link.scrollIntoViewIfNeeded();
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await expect.poll(() => link.locator("img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(64);
+  }
+});

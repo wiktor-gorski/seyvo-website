@@ -253,6 +253,10 @@
   .footer li a { display: inline-block; padding-block: 6px; color: var(--muted); transition: color var(--fast); }
   .footer li a:hover { color: var(--text); }
   .footer__base { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: var(--t-xs); color: var(--faint); }
+  .footer__credit { display: flex; align-items: center; gap: 0.4em; margin-top: 20px; font-size: var(--t-xs); color: var(--faint); }
+  .footer__credit a { display: inline-flex; align-items: center; gap: 6px; padding-block: 6px; color: var(--muted); transition: color var(--fast); }
+  .footer__credit img { width: 16px; height: 16px; }
+  .footer__credit a:hover { color: var(--text); }
   @media (min-width: 800px) {
     .footer__grid { grid-template-columns: 2.4fr 1fr 1fr; }
     .footer__grid > :first-child { grid-column: auto; }

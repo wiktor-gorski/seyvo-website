@@ -47,6 +47,14 @@ export function Footer({ c, locale }: { c: SiteContent; locale: Locale }) {
         </p>
         <LocaleSwitch locale={locale} label={`${c.common.language} (${c.common.footerNav})`} />
       </div>
+      <p className="wrap footer__credit" lang="en">
+        Website by{" "}
+        <a href="https://peakvio.ch" target="_blank" rel="noopener">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/peakvio.webp" alt="" width={16} height={16} loading="lazy" />
+          Peakvio
+        </a>
+      </p>
     </footer>
   );
 }
