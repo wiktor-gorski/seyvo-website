@@ -7,7 +7,8 @@ Nichts davon wurde erfunden; die Seite lässt die Angaben weg oder kennzeichnet 
 - [ ] Rechtsform, Firmenname, Adresse, vertretungsberechtigte Person, UID (Impressum)
 - [ ] Kontakt-E-Mail (`contactEmail` in `src/config/site.ts`)
 - [ ] Datenschutzerklärung, juristisch geprüft (revDSG, ggf. DSGVO): Hosting, Server-Logs, Formular, Empfänger
-- [ ] Demo-Ablauf: Buchungslink oder Webhook, dazu `DEMO_MODE`
+- [x] Demo-Ablauf: Google-Buchungsseite verknüpft
+- [ ] Echte Testbuchung durchführen: Bestätigung, Meet-Link, abgefragte Angaben, Absage
 - [ ] Hosting-Standort und Domain, danach `SITE_URL` und `SITE_INDEXABLE=true`
 
 ## Inhalte bestätigen
@@ -16,7 +17,7 @@ Nichts davon wurde erfunden; die Seite lässt die Angaben weg oder kennzeichnet 
 - [ ] Zusage, Speicherort und beteiligte Anbieter vor dem Einsatz offenzulegen
 - [ ] Zusage, die technische Einrichtung zu übernehmen und mit einer Aufgabe zu beginnen
 - [ ] Gründervorstellung: nur Vornamen, Nachnamen und Rollen bei Bedarf ergänzen
-- [ ] Dauer und Kosten der Demo: bewusst nicht genannt, weil nicht bestätigt
+- [x] Dauer und Kosten der Demo: 30 Minuten, kostenlos und unverbindlich (laut Buchungsseite)
 - [ ] Funktionsumfang der sechs Agentenrollen und die FAQ-Antworten
 - [ ] Geplante Integrationen (alle als «Geplant» markiert) und Nutzung der Markennamen
 - [ ] Berechtigungsmodell, wie im Sicherheitsabschnitt gezeigt

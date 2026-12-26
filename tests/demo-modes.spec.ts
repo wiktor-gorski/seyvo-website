@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { content } from "./helpers";
+import { siteConfig } from "../src/config/site";
+import { content, LOCALES } from "./helpers";
 
 /** 3 · What the CTA does without a confirmed booking link. The mode is fixed at build time. */
 const mode = process.env.DEMO_MODE ?? "preview";
@@ -58,4 +59,18 @@ test("form: reports failure when nothing is configured to receive it", async ({ 
 test("the API refuses to accept requests without a receiver", async ({ request }) => {
   const res = await request.post("/api/demo", { data: { name: "a", company: "c", email: "a@b.example" } });
   expect(res.status()).toBe(503);
+});
+
+test("booking: every CTA leads to the confirmed booking page", async ({ page }) => {
+  test.skip(mode !== "booking", "needs a DEMO_MODE=booking build");
+  for (const l of LOCALES) {
+    await page.goto(`/${l}`);
+    const ctas = page.locator(".btn--primary", { hasText: content[l].common.demoCta });
+    expect(await ctas.count()).toBeGreaterThanOrEqual(5);
+    for (const a of await ctas.all()) await expect(a).toHaveAttribute("href", siteConfig.bookingUrl);
+    await expect(page.getByText(content[l].final.booking)).toBeVisible();
+  }
+  await page.route("https://calendar.app.google/**", (r) => r.fulfill({ contentType: "text/html", body: "ok" }));
+  await page.locator(".hero .btn--primary").click();
+  await expect(page).toHaveURL(siteConfig.bookingUrl);
 });

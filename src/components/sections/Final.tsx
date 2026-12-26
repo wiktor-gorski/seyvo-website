@@ -1,3 +1,4 @@
+import { getDemoConfig } from "@/config/site";
 import type { SiteContent } from "@/content";
 import { CoreStage } from "../core/CoreStage";
 import { DemoButton } from "../ui/DemoCta";
@@ -22,6 +23,7 @@ export function Final({ c, demo }: { c: SiteContent["final"]; demo: SiteContent[
           </ul>
         </div>
         <DemoButton size="lg" />
+        {getDemoConfig().mode === "booking" && <p className="note">{c.booking}</p>}
         <p className="final__founders">
           <strong>{c.founders.title}</strong>
           <span>{c.founders.text}</span>

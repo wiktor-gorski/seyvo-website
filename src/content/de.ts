@@ -370,6 +370,7 @@ const de: SiteContent = {
   final: {
     title: "Welche Aufgabe gibst du zuerst ab?",
     text: "Bring eine Aufgabe mit, die dich jede Woche Zeit kostet. Wir schauen sie uns gemeinsam an.",
+    booking: "30 Minuten über Google Meet, kostenlos und unverbindlich. Den Termin wählst du bei Google Kalender.",
     founders: { title: "Wiktor und Mahdi, Gründer von SEYVO", text: "Wir entwickeln SEYVO für Schweizer KMU und sagen dir offen, was heute geht und was noch nicht." },
   },
   footer: {
@@ -421,9 +422,10 @@ const de: SiteContent = {
         { title: "Kein Tracking", text: "Diese Website verwendet keine Analyse- oder Werbedienste und bindet keine Inhalte von Drittanbietern ein. Schriften und Grafiken werden vom selben Server geladen." },
         { title: "Sprachauswahl", text: "Ein Cookie merkt sich die gewählte Sprache. Es enthält keine weiteren Informationen." },
         { title: "Interaktive Vorschauen", text: "Produktdemonstration, Freigaben und Beispielfragen laufen ausschliesslich in deinem Browser. Es werden keine Eingaben übertragen." },
+        { title: "Demo-Termine", text: "Der Button für die Demo führt zur Buchungsseite von Google Kalender. Erst dort gibst du Daten ein, und Google verarbeitet sie. Beim Besuch dieser Website wird nichts an Google übertragen." },
       ],
       missingTitle: "Noch zu ergänzen",
-      missing: ["Verantwortliche Stelle mit Kontaktangaben", "Hosting-Anbieter und Serverstandort", "Umgang mit Server-Protokollen", "Verarbeitung von Demo-Anfragen, sobald das Formular angebunden ist", "Rechte der betroffenen Personen"],
+      missing: ["Verantwortliche Stelle mit Kontaktangaben", "Hosting-Anbieter und Serverstandort", "Umgang mit Server-Protokollen", "Verarbeitung der Daten aus Demo-Buchungen", "Rechte der betroffenen Personen"],
     },
   },
   notFound: { title: "Diese Seite gibt es nicht.", text: "Vielleicht wurde sie verschoben oder die Adresse enthält einen Tippfehler.", cta: "Zur Startseite" },

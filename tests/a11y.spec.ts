@@ -29,8 +29,11 @@ test("axe: open dialog, selected agent, approval step, legal pages", async ({ br
   }
   for (let i = 0; i < 5; i++) await page.locator("#demo").getByRole("button", { name: content.de.demo.controls.next }).click();
   expect(await scan(page)).toEqual([]);
-  await page.locator(".hero .btn--primary").click();
-  expect(await scan(page)).toEqual([]);
+  // In booking mode the CTA leaves the page; there is no dialog to scan.
+  if (process.env.DEMO_MODE !== "booking") {
+    await page.locator(".hero .btn--primary").click();
+    expect(await scan(page)).toEqual([]);
+  }
   for (const p of ["impressum", "datenschutz"]) {
     await page.goto(`/de/${p}`);
     expect(await scan(page)).toEqual([]);

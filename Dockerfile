@@ -9,7 +9,7 @@ WORKDIR /app
 # Baked into the static pages at build time. No secrets here.
 ARG SITE_URL=https://seyvo.ch
 ARG SITE_INDEXABLE=false
-ARG DEMO_MODE=closed
+ARG DEMO_MODE=booking
 ARG DEMO_BOOKING_URL=
 ENV SITE_URL=$SITE_URL SITE_INDEXABLE=$SITE_INDEXABLE DEMO_MODE=$DEMO_MODE DEMO_BOOKING_URL=$DEMO_BOOKING_URL NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules

@@ -41,17 +41,17 @@ Alle Buttons laufen über `DemoButton`; das Ziel steht zentral in `src/config/si
 
 | `DEMO_MODE` | Verhalten |
 | --- | --- |
-| `booking` | Link auf `DEMO_BOOKING_URL` (Build bricht ab, wenn die URL fehlt) |
+| `booking` | Direkt zur Google-Buchungsseite (Standard in Produktion). Link in `src/config/site.ts`, mit `DEMO_BOOKING_URL` übersteuerbar |
 | `form` | Eigenes Formular, Zustellung per POST an `DEMO_WEBHOOK_URL` |
 | `preview` | Formular mit Prüfung, deutlich als Vorschau markiert, sendet nichts |
-| `closed` | Ehrlicher Hinweis ohne Formular (Standard in Produktion) |
+| `closed` | Ehrlicher Hinweis ohne Formular |
 
 `DEMO_MODE`, `DEMO_BOOKING_URL`, `SITE_URL` und `SITE_INDEXABLE` gelten zur Build-Zeit. `DEMO_WEBHOOK_URL` und `DEMO_WEBHOOK_TOKEN` gelten zur Laufzeit. Ohne Webhook antwortet die API mit 503, das Formular meldet dann einen Fehler und nie einen Erfolg.
 
 ## Docker
 
 ```bash
-docker build --build-arg SITE_URL=https://seyvo.ch --build-arg DEMO_MODE=closed -t seyvo-website .
+docker build --build-arg SITE_URL=https://seyvo.ch -t seyvo-website .
 ```
 
 ```bash

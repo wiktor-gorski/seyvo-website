@@ -370,6 +370,7 @@ const fr: SiteContent = {
   final: {
     title: "Quelle tâche confierez\u2060-\u2060vous en premier ?",
     text: "Apportez une tâche qui vous prend du temps chaque semaine. Nous l’examinerons ensemble.",
+    booking: "30 minutes sur Google Meet, gratuit et sans engagement. Vous choisissez l’horaire dans Google Agenda.",
     founders: { title: "Wiktor et Mahdi, fondateurs de SEYVO", text: "Nous développons SEYVO pour les PME suisses et vous disons ouvertement ce qui fonctionne aujourd’hui et ce qui ne fonctionne pas encore." },
   },
   footer: {
@@ -421,9 +422,10 @@ const fr: SiteContent = {
         { title: "Aucun suivi", text: "Ce site n’utilise aucun service d’analyse ou de publicité et n’intègre aucun contenu de tiers. Polices et graphismes sont chargés depuis le même serveur." },
         { title: "Choix de la langue", text: "Un cookie mémorise la langue choisie. Il ne contient aucune autre information." },
         { title: "Aperçus interactifs", text: "La démonstration, les autorisations et les questions d’exemple fonctionnent uniquement dans votre navigateur. Aucune saisie n’est transmise." },
+        { title: "Rendez-vous de démo", text: "Le bouton de démo mène à la page de réservation de Google Agenda. C’est seulement là que vous saisissez des données, et Google les traite. La visite de ce site ne transmet rien à Google." },
       ],
       missingTitle: "À compléter",
-      missing: ["Responsable du traitement avec coordonnées", "Hébergeur et emplacement des serveurs", "Gestion des journaux du serveur", "Traitement des demandes de démo une fois le formulaire relié", "Droits des personnes concernées"],
+      missing: ["Responsable du traitement avec coordonnées", "Hébergeur et emplacement des serveurs", "Gestion des journaux du serveur", "Traitement des données issues des réservations de démo", "Droits des personnes concernées"],
     },
   },
   notFound: { title: "Cette page n’existe pas.", text: "Elle a peut-être été déplacée, ou l’adresse contient une faute de frappe.", cta: "Vers l’accueil" },

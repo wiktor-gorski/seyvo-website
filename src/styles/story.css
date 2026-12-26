@@ -218,6 +218,7 @@
   .core-stage--final { width: min(96vw, 1000px); height: clamp(230px, 36svh, 440px); margin-inline: auto; cursor: pointer; }
   .final__in { position: relative; display: grid; justify-items: center; }
   .final .btn { margin-top: 32px; }
+  .final .note { margin-top: 16px; }
   .final__expect { margin-top: 28px; text-align: left; }
   .final__expect h3 { font: 600 var(--t-s) / 1.4 var(--font-body); letter-spacing: 0; color: var(--muted); }
   .final__founders { margin-top: 40px; display: grid; gap: 4px; max-width: 34em; font-size: var(--t-s); color: var(--muted); }

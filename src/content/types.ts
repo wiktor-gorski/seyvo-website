@@ -145,7 +145,7 @@ export interface SiteContent {
   };
   process: { title: string; text: string; youLabel: string; steps: { title: string; text: string; you: string }[] };
   faq: { title: string; text: string; items: { q: string; a: string }[] };
-  final: { title: string; text: string; founders: { title: string; text: string } };
+  final: { title: string; text: string; /** Shown with the booking link only; must match the booking page. */ booking: string; founders: { title: string; text: string } };
   footer: { text: string; sections: string; legal: string; imprint: string; privacy: string; rights: string; contact: string };
   modal: {
     title: string;
