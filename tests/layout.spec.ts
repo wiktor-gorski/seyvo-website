@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { layoutProblems, LOCALES, walk } from "./helpers";
 
-const SIZES = [[320, 640], [375, 667], [390, 844], [430, 932], [768, 1024], [1024, 768], [1280, 720], [1440, 900], [1920, 1080]] as const;
+const SIZES = [[320, 640], [375, 667], [390, 844], [430, 932], [768, 1024], [1024, 768], [1200, 800], [1280, 720], [1440, 900], [1920, 1080]] as const;
 
 for (const [width, height] of SIZES)
   for (const locale of LOCALES)

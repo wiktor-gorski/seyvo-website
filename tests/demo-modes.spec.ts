@@ -19,9 +19,8 @@ test("preview: validates, but never claims a booking", async ({ page }) => {
   await expect(d.getByText(m.preview.badge)).toBeVisible();
   await d.getByRole("button", { name: m.preview.submit }).click();
   await expect(d.getByText(m.errors.required).first()).toBeVisible();
-  await expect(d.getByLabel(m.fields.firstName, { exact: true })).toBeFocused();
-  await d.getByLabel(m.fields.firstName, { exact: true }).fill("Nora");
-  await d.getByLabel(m.fields.lastName, { exact: true }).fill("Beispiel");
+  await expect(d.getByLabel(m.fields.name, { exact: true })).toBeFocused();
+  await d.getByLabel(m.fields.name, { exact: true }).fill("Nora Beispiel");
   await d.getByLabel(m.fields.company).fill("Musterfirma");
   await d.getByLabel(m.fields.email).fill("nora@beispiel");
   await d.getByRole("button", { name: m.preview.submit }).click();
@@ -48,8 +47,7 @@ test("form: reports failure when nothing is configured to receive it", async ({ 
   test.skip(mode !== "form", "needs a DEMO_MODE=form build without DEMO_WEBHOOK_URL");
   await open(page);
   const d = page.getByRole("dialog");
-  await d.getByLabel(m.fields.firstName, { exact: true }).fill("Nora");
-  await d.getByLabel(m.fields.lastName, { exact: true }).fill("Beispiel");
+  await d.getByLabel(m.fields.name, { exact: true }).fill("Nora Beispiel");
   await d.getByLabel(m.fields.company).fill("Musterfirma");
   await d.getByLabel(m.fields.email).fill("nora@beispiel.example");
   await d.getByRole("button", { name: m.submit }).click();
@@ -58,6 +56,6 @@ test("form: reports failure when nothing is configured to receive it", async ({ 
 });
 
 test("the API refuses to accept requests without a receiver", async ({ request }) => {
-  const res = await request.post("/api/demo", { data: { firstName: "a", lastName: "b", company: "c", email: "a@b.example" } });
+  const res = await request.post("/api/demo", { data: { name: "a", company: "c", email: "a@b.example" } });
   expect(res.status()).toBe(503);
 });

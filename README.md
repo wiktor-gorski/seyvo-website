@@ -71,6 +71,10 @@ Davor gehört ein Reverse Proxy mit TLS, der `X-Forwarded-For` selbst setzt (die
 | `src/styles/` | Design-Tokens und Abschnitts-Styles |
 | `scripts/` | Standbilder und Marken-Assets aus der echten Szene erzeugen |
 
+Seitenfolge: Hero, Problem, Demo, Lösung, Agenten, Branchen, Nutzen, Wissen, Integrationen, Sicherheit (mit Fehlerumgang und Entwicklungsstand), Einrichtung, FAQ, Demo-Anfrage. Alle Haupt-Buttons tragen denselben Text (`common.demoCta`).
+
+Das Formular sendet `name`, `company`, `email`, `message`, `locale` und `receivedAt` als JSON.
+
 Neue Unterseite: Ordner unter `src/app/[locale]/` anlegen, Metadaten über `pageMetadata()`, Eintrag in `sitemap.ts`. Das spätere Kundenportal gehört in eine eigene Anwendung (z. B. eigene Subdomain); diese Website braucht weder Login noch Datenbank.
 
 Nach Änderungen am Kern: `npm run build && npm start`, dann `npm run assets:posters` und `npm run assets:brand`.

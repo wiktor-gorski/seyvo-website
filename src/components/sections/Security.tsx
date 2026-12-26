@@ -62,6 +62,35 @@ export function Security({ c, badge }: { c: SiteContent["security"]; badge: stri
           </div>
         </div>
       </div>
+
+      <div className="wrap trust">
+        <div className="trust__errors">
+          <h3>{c.errors.title}</h3>
+          <p className="trust__text">{c.errors.text}</p>
+          <ul className="principles">
+            {c.errors.items.map((x) => (
+              <li key={x.title}>
+                <strong>{x.title}</strong>
+                <span>{x.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="trust__status">
+          <h3>{c.status.title}</h3>
+          <p className="trust__text">{c.status.text}</p>
+          <dl>
+            {c.status.groups.map((g, i) => (
+              <div key={g.label} data-stage={i}>
+                <dt>{g.label}</dt>
+                {g.items.map((x) => (
+                  <dd key={x}>{x}</dd>
+                ))}
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
     </section>
   );
 }

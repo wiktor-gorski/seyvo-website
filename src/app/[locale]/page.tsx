@@ -49,17 +49,17 @@ export default async function HomePage({ params }: Props) {
       <main id="main">
         <Hero c={c.hero} coreAlt={c.common.coreAlt} />
         <Problem c={c.problem} />
+        <Demo c={c.demo} badge={c.common.preview} names={names} />
         <Solution c={c.solution} />
         <Agents c={c.agents} />
-        <Demo c={c.demo} badge={c.common.preview} names={names} />
-        <Knowledge c={c.knowledge} />
-        <Integrations c={c.integrations} planned={c.common.planned} />
         <UseCases c={c.useCases} />
         <Benefits c={c.benefits} />
+        <Knowledge c={c.knowledge} />
+        <Integrations c={c.integrations} planned={c.common.planned} />
         <Security c={c.security} badge={c.common.preview} />
         <Process c={c.process} />
         <Faq c={c.faq} />
-        <Final c={c.final} />
+        <Final c={c.final} demo={c.modal.closed} />
       </main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>

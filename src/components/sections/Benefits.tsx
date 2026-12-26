@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { SiteContent } from "@/content";
-import { InView, RevealHeading } from "../ui/Reveal";
+import { InView, RevealHeading, sentences } from "../ui/Reveal";
 
 type Kind = keyof SiteContent["benefits"]["blocks"];
 
@@ -58,7 +58,7 @@ export function Benefits({ c }: { c: SiteContent["benefits"] }) {
     <section className="benefits" aria-labelledby="benefits-title">
       <div className="wrap">
         <div className="benefits__head">
-          <RevealHeading id="benefits-title" className="h2 h2--xl" lines={[c.title]} />
+          <RevealHeading id="benefits-title" className="h2 h2--xl" lines={sentences(c.title)} />
           <p className="lead">{c.text}</p>
         </div>
 
@@ -103,6 +103,7 @@ export function Benefits({ c }: { c: SiteContent["benefits"] }) {
             </li>
           ))}
         </InView>
+        <p className="note benefits__goal">{c.goal}</p>
       </div>
     </section>
   );

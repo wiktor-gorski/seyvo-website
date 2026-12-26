@@ -129,9 +129,8 @@ export function DemoDialog({ ref, mode, content: c, closeLabel, demoLink, locale
               </p>
             )}
             <form className="form" noValidate onSubmit={submit}>
-              {field("firstName", { autoComplete: "given-name" })}
-              {field("lastName", { autoComplete: "family-name" })}
-              {field("company", { autoComplete: "organization", wide: true })}
+              {field("name", { autoComplete: "name" })}
+              {field("company", { autoComplete: "organization" })}
               {field("email", { type: "email", autoComplete: "email", wide: true })}
               {field("message", { optional: true, wide: true })}
               <div className="form__trap" aria-hidden="true">

@@ -12,6 +12,11 @@ Nichts davon wurde erfunden; die Seite lässt die Angaben weg oder kennzeichnet 
 
 ## Inhalte bestätigen
 
+- [ ] Entwicklungsstand im Sicherheitsabschnitt («Heute zu sehen», «In Entwicklung», «Geplant») laufend nachführen
+- [ ] Zusage, Speicherort und beteiligte Anbieter vor dem Einsatz offenzulegen
+- [ ] Zusage, die technische Einrichtung zu übernehmen und mit einer Aufgabe zu beginnen
+- [ ] Gründervorstellung: nur Vornamen, Nachnamen und Rollen bei Bedarf ergänzen
+- [ ] Dauer und Kosten der Demo: bewusst nicht genannt, weil nicht bestätigt
 - [ ] Funktionsumfang der sechs Agentenrollen und die FAQ-Antworten
 - [ ] Geplante Integrationen (alle als «Geplant» markiert) und Nutzung der Markennamen
 - [ ] Berechtigungsmodell, wie im Sicherheitsabschnitt gezeigt

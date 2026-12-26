@@ -65,6 +65,7 @@
   .gains li { break-inside: avoid; display: grid; gap: 2px; padding-block: 18px; border-top: 1px solid var(--line-2); }
   .gains strong { font: 500 var(--t-m) / 1.2 var(--font-display); letter-spacing: -0.025em; }
   .gains span { color: var(--muted); }
+  .benefits__goal { margin-top: 28px; }
   @media (min-width: 900px) {
     .benefits__head { display: grid; grid-template-columns: 1.7fr 1fr; gap: 48px; align-items: end; }
     .benefits__head .lead { margin: 0 0 0.4em; }
@@ -105,6 +106,18 @@
     .perm__row { padding: 18px 24px 14px; }
   }
 
+  .trust { margin-top: clamp(64px, 8vw, 120px); display: grid; gap: 56px; }
+  .trust h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); letter-spacing: -0.03em; }
+  .trust__text { margin-top: 10px; color: var(--muted); max-width: 34em; }
+  .trust .principles { margin-top: 24px; }
+  .trust__status dl { margin-top: 24px; display: grid; gap: 6px; }
+  .trust__status dl > div { padding: 16px 20px 18px; border-radius: var(--radius-m); background: var(--surface); }
+  .trust__status dt { font-size: var(--t-s); font-weight: 600; color: var(--muted); }
+  .trust__status [data-stage="0"] dt { color: var(--ice); }
+  .trust__status [data-stage="0"] { background: color-mix(in oklab, var(--blue) 20%, var(--surface)); }
+  .trust__status dd { margin-top: 6px; line-height: 1.45; }
+  @media (min-width: 1000px) { .trust { grid-template-columns: 1fr 1.12fr; gap: clamp(48px, 7vw, 130px); } }
+
   /* ================= process ================= */
   .process { position: relative; padding-block: var(--section); }
   .process__grid { display: grid; }
@@ -119,8 +132,9 @@
   .steps li:last-child::before { background: var(--human); }
   .steps h3 { font-size: clamp(1.35rem, 2vw, 1.8rem); padding-top: 6px; }
   .steps p { margin-top: 8px; color: var(--muted); max-width: 34em; font-size: 1.05rem; }
+  .steps__you strong { color: var(--text); font-weight: 600; }
   @media (max-width: 999px) {
-    .process__side { order: 2; }
+    .process__side { order: 2; margin-top: 44px; }
     .process__main { display: contents; }
     .process__main .h2 { order: 0; }
     .process__main .lead { order: 1; }

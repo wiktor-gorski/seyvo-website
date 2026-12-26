@@ -5,8 +5,9 @@ import type { Actor, SiteContent } from "@/content";
 import { AGENT_COLORS, type AgentId } from "@/core/agents";
 import { AgentGlyph } from "../brand/AgentGlyph";
 import { Mark } from "../brand/Mark";
+import { CtaBand } from "../ui/CtaBand";
 import { Icon } from "../ui/Icon";
-import { RevealHeading } from "../ui/Reveal";
+import { RevealHeading, sentences } from "../ui/Reveal";
 import { useRoving } from "../ui/Tabs";
 
 type C = SiteContent["demo"];
@@ -67,7 +68,7 @@ export function Demo({ c, badge, names }: { c: C; badge: string; names: Record<A
     <section id="demo" className="demo" aria-labelledby="demo-title">
       <div className="wrap">
         <div className="demo__head">
-          <RevealHeading id="demo-title" className="h2 h2--xl" lines={[c.title]} />
+          <RevealHeading id="demo-title" className="h2 h2--xl" lines={sentences(c.title)} />
           <p className="lead">{c.text}</p>
         </div>
 
@@ -156,6 +157,7 @@ export function Demo({ c, badge, names }: { c: C; badge: string; names: Record<A
           </div>
         </div>
         <p className="note">{c.label}</p>
+        <CtaBand c={c.outro} />
       </div>
     </section>
   );

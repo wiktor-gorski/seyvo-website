@@ -12,6 +12,12 @@ export interface AgentContent {
   worksWith: AgentId[];
 }
 
+/** Closing thought of a section, followed by the demo CTA. */
+export interface Outro {
+  title: string;
+  text: string;
+}
+
 /** Every language file has to satisfy this shape, so a missing translation is a type error. */
 export interface SiteContent {
   meta: { title: string; description: string; ogAlt: string; siteDescription: string };
@@ -31,7 +37,7 @@ export interface SiteContent {
     footerNav: string;
     coreAlt: string;
   };
-  nav: { product: string; features: string; useCases: string; security: string; faq: string };
+  nav: { demo: string; features: string; useCases: string; security: string; setup: string; faq: string };
   hero: { eyebrow: string; title: string[]; sub: string; secondary: string; status: string };
   problem: {
     title: string;
@@ -81,6 +87,7 @@ export interface SiteContent {
     approval: { title: string; question: string; slotLabel: string; approve: string; note: string };
     confirm: { title: string; text: string; simulated: string };
     record: { title: string; rows: { label: string; value: string }[]; done: string };
+    outro: Outro;
   };
   knowledge: {
     title: [string, string];
@@ -107,6 +114,7 @@ export interface SiteContent {
     labels: { situation: string; task: string; decision: string; benefit: string };
     items: { id: string; name: string; headline: string; situation: string; task: string; decision: string; benefit: string }[];
     note: string;
+    outro: Outro;
   };
   benefits: {
     title: string;
@@ -119,6 +127,7 @@ export interface SiteContent {
     blocks: { focus: string; customer: string; admin: string; search: string; approve: string };
     legend: string;
     items: { title: string; text: string }[];
+    goal: string;
   };
   security: {
     title: string;
@@ -130,15 +139,18 @@ export interface SiteContent {
     reset: string;
     principles: { title: string; text: string }[];
     note: string;
+    errors: { title: string; text: string; items: { title: string; text: string }[] };
+    /** What exists, what is being built, what is only planned. In that order. */
+    status: { title: string; text: string; groups: { label: string; items: string[] }[] };
   };
-  process: { title: string; text: string; steps: { title: string; text: string }[] };
+  process: { title: string; text: string; youLabel: string; steps: { title: string; text: string; you: string }[] };
   faq: { title: string; text: string; items: { q: string; a: string }[] };
-  final: { title: string; text: string };
+  final: { title: string; text: string; founders: { title: string; text: string } };
   footer: { text: string; sections: string; legal: string; imprint: string; privacy: string; rights: string; contact: string };
   modal: {
     title: string;
     text: string;
-    fields: { firstName: string; lastName: string; company: string; email: string; message: string; optional: string };
+    fields: { name: string; company: string; email: string; message: string; optional: string };
     errors: { required: string; email: string; summary: string };
     submit: string;
     sending: string;

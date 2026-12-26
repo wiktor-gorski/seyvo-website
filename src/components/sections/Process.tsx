@@ -4,7 +4,7 @@ import { useRef } from "react";
 import type { SiteContent } from "@/content";
 import { MOTION_OK, useScrollScene } from "@/lib/motion";
 import { CoreStage } from "../core/CoreStage";
-import { RevealHeading } from "../ui/Reveal";
+import { RevealHeading, sentences } from "../ui/Reveal";
 
 /** The core is assembled bar by bar while the steps pass by. */
 export function Process({ c }: { c: SiteContent["process"] }) {
@@ -26,19 +26,22 @@ export function Process({ c }: { c: SiteContent["process"] }) {
     });
   });
   return (
-    <section ref={ref} className="process" data-core-scope aria-labelledby="process-title">
+    <section ref={ref} id="setup" className="process" data-core-scope aria-labelledby="process-title">
       <div className="wrap process__grid">
         <div className="process__side">
           <CoreStage name="build" />
         </div>
         <div className="process__main">
-          <RevealHeading id="process-title" className="h2" lines={[c.title]} />
+          <RevealHeading id="process-title" className="h2" lines={sentences(c.title)} />
           <p className="lead">{c.text}</p>
           <ol className="steps">
             {c.steps.map((s) => (
               <li key={s.title}>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
+                <p className="steps__you">
+                  <strong>{c.youLabel}:</strong> {s.you}
+                </p>
               </li>
             ))}
           </ol>

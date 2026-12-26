@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
+/** One line per sentence, for headlines made of several short ones. */
+export const sentences = (s: string) => s.split(/(?<=\.) /);
+
 /**
  * Headline whose lines rise into place once. Without JavaScript or with
  * reduced motion the text is simply there (see .js .reveal in motion.css).

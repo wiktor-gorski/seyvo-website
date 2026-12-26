@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { SiteContent } from "@/content";
+import { CtaBand } from "../ui/CtaBand";
 import { Icon } from "../ui/Icon";
 import { RevealHeading } from "../ui/Reveal";
 import { useRoving } from "../ui/Tabs";
@@ -50,6 +51,7 @@ export function UseCases({ c }: { c: SiteContent["useCases"] }) {
           </div>
         </div>
         <p className="note">{c.note}</p>
+        <CtaBand c={c.outro} />
       </div>
     </section>
   );

@@ -40,12 +40,12 @@ export function Header({ nav, common, locale }: { nav: SiteContent["nav"]; commo
       },
       { rootMargin: "-45% 0px -54% 0px" },
     );
-    for (const i of ["product", "features", "use-cases", "security", "faq"]) {
-      const el = document.getElementById(i);
+    for (const { href } of navItems(nav)) {
+      const el = document.querySelector(href);
       if (el) io.observe(el);
     }
     return () => io.disconnect();
-  }, [onHome]);
+  }, [onHome, nav]);
 
   const closeMenu = () => menu.current?.close();
 

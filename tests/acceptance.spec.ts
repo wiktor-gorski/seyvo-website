@@ -158,3 +158,33 @@ test("no invented contact data, phone links or placeholder links", async ({ page
 test("unknown pages answer 404", async ({ page }) => {
   expect((await page.goto("/de/gibt-es-nicht"))?.status()).toBe(404);
 });
+
+test("8 · section order, one CTA wording, and every CTA opens the request", async ({ page }) => {
+  for (const l of LOCALES) {
+    await page.goto(`/${l}?gl=off`);
+    const c = content[l];
+    const order = await page.locator("main > section").evaluateAll((s) => s.map((e) => e.className.split(" ")[0]));
+    expect(order).toEqual(["hero", "problem", "demo", "solution", "agents", "cases", "benefits", "knowledge", "integrations", "security", "process", "faq", "final"]);
+    const ctas = page.locator("main .btn--primary");
+    expect(await ctas.count()).toBe(4); // hero, demo, industries, final
+    for (const b of await ctas.all()) {
+      await expect(b).toHaveText(c.common.demoCta);
+      await b.click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await page.keyboard.press("Escape");
+    }
+    for (const g of c.security.status.groups) await expect(page.locator("#security").getByText(g.label, { exact: true })).toBeVisible();
+  }
+});
+
+test("9 · every navigation entry reaches its section", async ({ browser }) => {
+  const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 1280, height: 800 } });
+  await page.goto("/de?gl=off");
+  for (const a of await page.locator(".header__nav a").all()) {
+    const target = (await a.getAttribute("href"))!;
+    await a.click();
+    await expect(page).toHaveURL(new RegExp(`${target}$`));
+    await expect(page.locator(target)).toBeInViewport();
+  }
+  await page.close();
+});
